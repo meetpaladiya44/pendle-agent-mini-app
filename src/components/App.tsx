@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useMiniApp } from "@neynar/react";
 import { Header } from "~/components/ui/Header";
 import { Footer } from "~/components/ui/Footer";
-import { HomeTab, ActionsTab, ContextTab, WalletTab } from "~/components/ui/tabs";
+import { HomeTab, ChatTab, LearnTab, GameTab } from "~/components/ui/tabs";
 import { USE_WALLET } from "~/lib/constants";
 import { useNeynarUser } from "../hooks/useNeynarUser";
 
@@ -12,8 +12,10 @@ import { useNeynarUser } from "../hooks/useNeynarUser";
 export enum Tab {
   Home = "home",
   Actions = "actions",
-  Context = "context",
   Wallet = "wallet",
+  Chat = "chat",
+  Learn = "learn",
+  Game = "game",
 }
 
 export interface AppProps {
@@ -110,9 +112,9 @@ export default function App(
 
         {/* Tab content rendering */}
         {currentTab === Tab.Home && <HomeTab />}
-        {currentTab === Tab.Actions && <ActionsTab />}
-        {currentTab === Tab.Context && <ContextTab />}
-        {currentTab === Tab.Wallet && <WalletTab />}
+        {currentTab === Tab.Chat && <ChatTab />}
+        {currentTab === Tab.Learn && <LearnTab />}
+        {currentTab === Tab.Game && <GameTab />}
 
         {/* Footer with navigation */}
         <Footer activeTab={currentTab as Tab} setActiveTab={setActiveTab} showWallet={USE_WALLET} />
